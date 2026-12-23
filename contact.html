@@ -472,8 +472,8 @@ h1,h2,h3,p,li,summary,dd,.flow span{word-break:auto-phrase}
       </fieldset>
 
       <label class="f"><span>お名前<em>必ず</em></span><input id="f-name" type="text" name="name" autocomplete="name" placeholder="例：山田 花子" required></label>
-      <label class="f"><span>お店・会社の名前<small>なくてもOK</small></span><input id="f-shop" type="text" name="shop" placeholder="例：〇〇美容室"></label>
-      <label class="f"><span>お店のしゅるい<small>なくてもOK</small></span><input id="f-industry" type="text" name="industry" placeholder="例：美容室、カフェ、整体"></label>
+      <label class="f"><span>お店・会社の名前（なければお名前）<small>なくてもOK</small></span><input id="f-shop" type="text" name="shop" placeholder="例：〇〇美容室"></label>
+      <label class="f"><span>業種<small>なくてもOK</small></span><input id="f-industry" type="text" name="industry" placeholder="例：美容室、カフェ、整体"></label>
 
       <fieldset>
         <legend>お店の場所<em>必ず</em></legend>
@@ -541,8 +541,8 @@ const GFORM = {
   entries: {
     need: '',      // 相談したいこと（チェックボックス）
     name: '',      // お名前
-    shop: '',      // お店・会社の名前
-    industry: '',  // お店のしゅるい
+    shop: '',      // お店・会社の名前（なければお名前）
+    industry: '',  // 業種
     area: '',      // お店の場所
     email: '',     // メールアドレス
     tel: '',       // 電話番号
@@ -556,7 +556,7 @@ const GFORM = {
   const $=id=>document.getElementById(id), form=$('f-form'), steps=$('f-steps').children;
   const ready=!!GFORM.action;
   $('f-notready').hidden=ready;
-  const LABEL={need:'相談したいこと',name:'お名前',shop:'お店・会社の名前',industry:'お店のしゅるい',area:'お店の場所',email:'メールアドレス',tel:'電話番号',how:'相談のしかた',message:'くわしく'};
+  const LABEL={need:'相談したいこと',name:'お名前',shop:'お店・会社の名前（なければお名前）',industry:'業種',area:'お店の場所',email:'メールアドレス',tel:'電話番号',how:'相談のしかた',message:'くわしく'};
   const txt=el=>el.closest('label').textContent.trim();
   function values(){
     const v={};

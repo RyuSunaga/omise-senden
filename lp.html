@@ -1,7 +1,21 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>どすこい製作所｜つくば・守谷・流山のホームページ制作</title>
-<meta name="claude:search" content="つくば市・守谷市・流山市のお店を応援する、ホームページ制作とお客様集めのサービス「どすこい製作所」の紹介ページ。白地に細い線と深い緑のミニマルなデザインで、想い、できること、月々1万円の料金、はじめの3か月のサポート、流れ、すすめかた、制作実績（準備中）、よくある質問を縦に並べる。会って話したあとに見てもらう名刺がわりのページ。">
+<meta name="description" content="つくば・守谷・流山でお店を営む方へ。ホームページ制作から集客の改善、毎月の保守まで。月々10,000円・初期費用0円・いつでも止められます。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="どすこい製作所">
+<meta property="og:title" content="どすこい製作所｜つくば・守谷・流山のホームページ制作">
+<meta property="og:description" content="つくば・守谷・流山でお店を営む方へ。ホームページ制作から集客の改善、毎月の保守まで。月々10,000円・初期費用0円・いつでも止められます。">
+<meta property="og:url" content="https://ryusunaga.github.io/dosukoi/">
+<meta property="og:image" content="https://ryusunaga.github.io/dosukoi/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1f7a5c">
+<meta name="claude:search" content="つくば市・守谷市・流山市でお店を営む方向けの、ホームページ制作と集客の改善のサービス「どすこい製作所」の紹介ページ。白地に細い線と深い緑のミニマルなデザインで、できること（3つのステップ）、月々1万円の料金、よいところ、進め方、制作実績（準備中）、よくある質問、どすこい製作所について、相談ボタンを縦に並べる。">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* ===== v2：自分のサービス用。黒羽さんテーマとは別デザイン ===== */
@@ -404,6 +418,38 @@ body:has(.float-cta){padding-bottom:96px}
 @media (max-width:359px){.place{letter-spacing:.02em;font-size:11px}}
 /* 見出しだけにする：ラベル（01 なやみ など）を出さない（2026-12-24） */
 .label{display:none}
+/* 広告に向けた整え（2026-12-24） */
+/* 写真の枠：説明文は本文に入れず、枠の中に小さく「準備中」とだけ出す。はみ出さない */
+.ph[role=img]{overflow:hidden}
+.ph[role=img]::after{content:"準備中";font-size:11px;color:#a9b0ad;letter-spacing:.1em;white-space:nowrap}
+/* フッター */
+.ft p{margin:0}
+.ft-links{margin-top:10px!important}
+.ft-links a{color:rgba(255,255,255,.7);font-size:11px}
+/* 相談フォーム：たしかめる・おわり（2026-12-24） */
+.f-err{margin:0;font-size:12px;color:#b3261e;font-weight:700}
+.privacy a{color:var(--mark)}
+.confirm-list{display:grid;grid-template-columns:8em 1fr;margin:0 0 24px;border-top:1px solid var(--ink)}
+.confirm-list dt,.confirm-list dd{margin:0;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.confirm-list dt{color:var(--sub);font-size:13px}
+.confirm-list dd{white-space:pre-wrap;word-break:break-word}
+.confirm .btn{border:0;cursor:pointer;font-family:inherit}
+.btn-back{display:block;margin:14px auto 0;background:none;border:0;font:inherit;font-size:14px;color:var(--sub);cursor:pointer;text-decoration:underline}
+.done{text-align:center;padding:24px 0}
+.done h3{font-size:19px;margin-bottom:10px}
+.done .btn{margin-top:24px}
+@media (max-width:359px){.confirm-list{grid-template-columns:6.5em 1fr}}
+/* 個人情報の扱いページ（2026-12-24） */
+.policy .wrap{max-width:760px}
+.policy h3{font-size:16px;margin:32px 0 8px;padding-top:20px;border-top:1px solid var(--line)}
+.policy p,.policy li{font-size:14px;line-height:1.9}
+.policy ul{margin:0 0 1em;padding-left:1.4em}
+.policy a{color:var(--mark)}
+.policy-date{margin-top:40px!important;text-align:right;color:var(--sub);font-size:13px!important}
+[hidden]{display:none!important}
+.ft:not(:has(svg)){padding-top:28px}
+/* 日本語を文節で折り返す（対応ブラウザのみ。ほかは今まで通り） */
+h1,h2,h3,p,li,summary,dd,.flow span{word-break:auto-phrase}
 </style></head><body>
 <header class="hd">
   <div class="logo">どすこい製作所<small>つくば・守谷・流山の ホームページ制作</small></div>
@@ -423,7 +469,7 @@ body:has(.float-cta){padding-bottom:96px}
     </ul>
     <p class="hero-price">月々<b>10,000</b>円<span>初期費用0円・いつでも止められます</span></p>
     <a class="btn" id="hero-btn" href="contact.html">無料で相談する</a>
-    <div class="shot"><div class="ph">◎ 制作例のスマホ画面</div></div>
+    <div class="shot"><div class="ph" role="img" aria-label="制作例のスマホ画面（準備中）"></div></div>
   </div>
   <!-- 筑波山（ふたつの山頂）と江戸川の線：自作の図形 -->
   <svg class="land" viewBox="0 0 390 120" preserveAspectRatio="none" aria-hidden="true">
@@ -436,7 +482,6 @@ body:has(.float-cta){padding-bottom:96px}
 <!-- 悩み -->
 <section class="sec">
   <div class="wrap">
-    <div class="label" data-n="01">なやみ</div>
     <h2>このような悩みのある方に<br>おすすめです</h2>
     <ul class="bubbles">
       <li>ホームページをつくるのは、大変そう</li>
@@ -449,7 +494,6 @@ body:has(.float-cta){padding-bottom:96px}
 <!-- できること -->
 <section class="sec sec--white">
   <div class="wrap">
-    <div class="label" data-n="02">できること</div>
     <h2>どのステップからでも<br><span class="nwb">お客様集めの</span><span class="nwb">お手伝いができます。</span></h2>
     <ol class="stages">
       <li class="stage"><span class="st-n">ステップ 1<em>はじめに</em></span><h3>ホームページ制作</h3><ul><li>お店にうかがって、お話を聞く</li><li>お話をもとに ホームページを制作</li><li>むずかしいことは、ぜんぶ おまかせ</li></ul></li>
@@ -462,7 +506,6 @@ body:has(.float-cta){padding-bottom:96px}
 <!-- 料金（濃い帯） -->
 <section class="sec sec--ink">
   <div class="wrap">
-    <div class="label" data-n="03">りょうきん</div>
     <h2>料金</h2>
     <div class="fee">
       <p class="fee-main">月々<b>10,000</b>円</p>
@@ -478,7 +521,6 @@ body:has(.float-cta){padding-bottom:96px}
 <!-- よいところ -->
 <section class="sec">
   <div class="wrap">
-    <div class="label" data-n="04">よいところ</div>
     <h2>どすこい製作所に<br>たのむと、いいこと</h2>
     <div class="cards">
       <div class="card"><span class="n">01</span><h3>初期費用0円。<br>いつでも止められます</h3><p>まとまったお金を用意しなくても、はじめられます。合わないなと思ったら、いつでも止められます。</p></div>
@@ -491,7 +533,6 @@ body:has(.float-cta){padding-bottom:96px}
 <!-- 進め方 -->
 <section class="sec sec--white">
   <div class="wrap">
-    <div class="label" data-n="05">すすめかた</div>
     <h2>進め方</h2>
     <ol class="flow">
       <li><div><b>会って話す</b><span>お店のこと、こまっていることを聞かせてください</span></div></li>
@@ -505,12 +546,11 @@ body:has(.float-cta){padding-bottom:96px}
 <!-- 事例 -->
 <section class="sec sec--white">
   <div class="wrap">
-    <div class="label" data-n="06">せいさくじっせき</div>
     <h2>制作実績</h2>
     <div class="works">
-      <div class="work"><div class="ph">準備中</div></div>
-      <div class="work"><div class="ph">準備中</div></div>
-      <div class="work"><div class="ph">準備中</div></div>
+      <div class="work"><div class="ph" role="img" aria-label="制作実績1（準備中）"></div></div>
+      <div class="work"><div class="ph" role="img" aria-label="制作実績2（準備中）"></div></div>
+      <div class="work"><div class="ph" role="img" aria-label="制作実績3（準備中）"></div></div>
     </div>
     <p class="btn-note">ただいま準備中です</p>
   </div>
@@ -519,9 +559,8 @@ body:has(.float-cta){padding-bottom:96px}
 <!-- よくある質問 -->
 <section class="sec">
   <div class="wrap faq">
-    <div class="label" data-n="07">しつもん</div>
     <h2>よくある質問</h2>
-    <details open><summary>ほんとうに、いつでも止められますか？</summary><div class="a">はい。止めるときの手つづきと、止めたあとのホームページのあつかい<span class="kari">未確認</span></div></details>
+    <details open><summary>ほんとうに、いつでも止められますか？</summary><div class="a">はい、いつでも止められます。止めるときの手つづきと、止めたあとのホームページのあつかいは、ご相談のときにお伝えします。<span class="kari">くわしい中身は未確認</span></div></details>
     <details><summary>月1回より多く、なおしてほしいときは？</summary><div class="a">追加の修正は、1回5,000円でおうけします。</div></details>
     <details><summary>写真や文章がなくても、たのめますか？</summary><div class="a"><span class="kari">未確認</span></div></details>
     <details><summary>つくば・守谷・流山のほかでも、たのめますか？</summary><div class="a"><span class="kari">未確認</span></div></details>
@@ -531,7 +570,6 @@ body:has(.float-cta){padding-bottom:96px}
 <!-- どすこい製作所について（制作者もここ） -->
 <section class="sec sec--white">
   <div class="wrap">
-    <div class="label" data-n="08">どすこい製作所について</div>
     <h2>どすこい製作所について</h2>
     <p>好きな地域で頑張っているお店を応援したい。つくば・守谷・流山には、好きなお店がたくさんあります。そんなお店が、これからもずっとつづいていくように。どすこい製作所は、ホームページとお客様集めで、お店を応援します。<span class="kari">文章は仮</span></p>
     <h3 class="sub-h">制作者</h3>
@@ -540,9 +578,9 @@ body:has(.float-cta){padding-bottom:96px}
     </div>
     <p>Webサービスの企画を仕事にしています。</p>
     <div class="towns">
-      <div class="town"><div class="ph">○ つくばの写真</div><p>つくば市</p></div>
-      <div class="town"><div class="ph">○ 守谷の写真</div><p>守谷市</p></div>
-      <div class="town"><div class="ph">○ 流山の写真</div><p>流山市</p></div>
+      <div class="town"><div class="ph" role="img" aria-label="つくば市の写真（準備中）"></div><p>つくば市</p></div>
+      <div class="town"><div class="ph" role="img" aria-label="守谷市の写真（準備中）"></div><p>守谷市</p></div>
+      <div class="town"><div class="ph" role="img" aria-label="流山市の写真（準備中）"></div><p>流山市</p></div>
     </div>
   </div>
 </section>
@@ -550,7 +588,6 @@ body:has(.float-cta){padding-bottom:96px}
 <!-- 最後の相談 -->
 <section class="cta" id="contact">
   <div class="wrap">
-    <div class="label" data-n="09" style="justify-content:center">ごそうだん</div>
     <h2>お店の魅力を、<br>いっしょに伝えましょう。</h2>
     <p>お気軽にご相談ください。<br>3営業日以内にご連絡します。</p>
     <a class="btn" href="contact.html">無料で相談する</a>
@@ -558,7 +595,8 @@ body:has(.float-cta){padding-bottom:96px}
 </section>
 <footer class="ft">
   <svg width="80" height="24" viewBox="0 0 80 24" aria-hidden="true"><path d="M0 24 C12 22 20 14 30 6 C34 3 37 2 40 6 C43 9 45 4 50 3 C56 2 62 14 80 22" stroke="#fff" stroke-width="2" fill="none"/></svg>
-  どすこい製作所 つくば・守谷・流山の ホームページ制作
+  <p class="ft-name">どすこい製作所 つくば・守谷・流山の ホームページ制作</p>
+  <p class="ft-links"><a href="privacy.html">個人情報の扱い</a></p>
 </footer>
 
 <!-- 画面の下に出るボタン（最初の画面のボタンが見えなくなったら出す） -->

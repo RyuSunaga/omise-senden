@@ -1,7 +1,21 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>無料相談のお申込み｜どすこい製作所</title>
-<meta name="claude:search" content="ホームページ制作の無料相談の申込みフォーム。相談内容のチェック、名前、お店の場所、メールアドレスなどを入力する、白地と深い緑のミニマルな問い合わせページ。送信先は未設定の試作。">
+<title>無料相談のお申し込み｜どすこい製作所</title>
+<meta name="description" content="どすこい製作所への無料相談のお申し込みフォームです。こまっていることを、そのまま書いてください。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="どすこい製作所">
+<meta property="og:title" content="無料相談のお申し込み｜どすこい製作所">
+<meta property="og:description" content="どすこい製作所への無料相談のお申し込みフォームです。こまっていることを、そのまま書いてください。">
+<meta property="og:url" content="https://ryusunaga.github.io/dosukoi/contact.html">
+<meta property="og:image" content="https://ryusunaga.github.io/dosukoi/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1f7a5c">
+<meta name="claude:search" content="ホームページ制作の無料相談の申込みフォーム。相談内容のチェック、名前、お店の場所、メールアドレスなどを入力し、たしかめる画面をへて送る。送り先はGoogleフォームで、設定は未入力。">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* ===== v2：自分のサービス用。黒羽さんテーマとは別デザイン ===== */
@@ -404,6 +418,38 @@ body:has(.float-cta){padding-bottom:96px}
 @media (max-width:359px){.place{letter-spacing:.02em;font-size:11px}}
 /* 見出しだけにする：ラベル（01 なやみ など）を出さない（2026-12-24） */
 .label{display:none}
+/* 広告に向けた整え（2026-12-24） */
+/* 写真の枠：説明文は本文に入れず、枠の中に小さく「準備中」とだけ出す。はみ出さない */
+.ph[role=img]{overflow:hidden}
+.ph[role=img]::after{content:"準備中";font-size:11px;color:#a9b0ad;letter-spacing:.1em;white-space:nowrap}
+/* フッター */
+.ft p{margin:0}
+.ft-links{margin-top:10px!important}
+.ft-links a{color:rgba(255,255,255,.7);font-size:11px}
+/* 相談フォーム：たしかめる・おわり（2026-12-24） */
+.f-err{margin:0;font-size:12px;color:#b3261e;font-weight:700}
+.privacy a{color:var(--mark)}
+.confirm-list{display:grid;grid-template-columns:8em 1fr;margin:0 0 24px;border-top:1px solid var(--ink)}
+.confirm-list dt,.confirm-list dd{margin:0;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.confirm-list dt{color:var(--sub);font-size:13px}
+.confirm-list dd{white-space:pre-wrap;word-break:break-word}
+.confirm .btn{border:0;cursor:pointer;font-family:inherit}
+.btn-back{display:block;margin:14px auto 0;background:none;border:0;font:inherit;font-size:14px;color:var(--sub);cursor:pointer;text-decoration:underline}
+.done{text-align:center;padding:24px 0}
+.done h3{font-size:19px;margin-bottom:10px}
+.done .btn{margin-top:24px}
+@media (max-width:359px){.confirm-list{grid-template-columns:6.5em 1fr}}
+/* 個人情報の扱いページ（2026-12-24） */
+.policy .wrap{max-width:760px}
+.policy h3{font-size:16px;margin:32px 0 8px;padding-top:20px;border-top:1px solid var(--line)}
+.policy p,.policy li{font-size:14px;line-height:1.9}
+.policy ul{margin:0 0 1em;padding-left:1.4em}
+.policy a{color:var(--mark)}
+.policy-date{margin-top:40px!important;text-align:right;color:var(--sub);font-size:13px!important}
+[hidden]{display:none!important}
+.ft:not(:has(svg)){padding-top:28px}
+/* 日本語を文節で折り返す（対応ブラウザのみ。ほかは今まで通り） */
+h1,h2,h3,p,li,summary,dd,.flow span{word-break:auto-phrase}
 </style></head><body><header class="hd">
   <a class="logo" href="lp.html" style="text-decoration:none">どすこい製作所<small>つくば・守谷・流山の ホームページ制作</small></a>
   <a class="mini" href="lp.html">← もどる</a>
@@ -411,14 +457,14 @@ body:has(.float-cta){padding-bottom:96px}
 
 <section class="sec contact">
   <div class="wrap">
-    <div class="label" data-n="✉">ごそうだん</div>
     <h2>無料相談のお申し込み</h2>
     <p class="lead">こまっていることを、そのまま書いてください。<br>まとまっていなくても、だいじょうぶです。</p>
-    <ol class="cstep"><li class="on">書く</li><li>たしかめる</li><li>おわり</li></ol>
+    <ol class="cstep" id="f-steps"><li class="on">書く</li><li>たしかめる</li><li>おわり</li></ol>
 
-    <form class="form" action="#" method="post" onsubmit="document.getElementById('f-wait').hidden=false;return false">
+    <form class="form" id="f-form" action="#" method="post" novalidate>
       <fieldset>
         <legend>相談したいこと<em>必ず</em></legend>
+        <p class="f-err" id="f-need-err" hidden>1つ以上えらんでください</p>
         <label class="ck"><input id="f-need-new" type="checkbox" name="need" value="new"> ホームページを新しくつくりたい</label>
         <label class="ck"><input id="f-need-renew" type="checkbox" name="need" value="renew"> いまのホームページを なおしたい</label>
         <label class="ck"><input id="f-need-customers" type="checkbox" name="need" value="customers"> お客様を ふやしたい</label>
@@ -453,15 +499,96 @@ body:has(.float-cta){padding-bottom:96px}
 
       <label class="f"><span>くわしく<small>なくてもOK</small></span><textarea id="f-message" name="message" rows="5" placeholder="例：Instagramは見られているのに、予約につながらない"></textarea></label>
 
-      <p class="privacy">いただいた情報は、ご相談へのお返事にだけ使います。<span class="kari">個人情報の扱いのページは未確認</span></p>
-      <p class="form-wait">このフォームは じゅんび中のため、まだ送ることができません。ごめんなさい。</p>
+      <p class="privacy">いただいた情報は、ご相談へのお返事にだけ使います。くわしくは<a href="privacy.html">個人情報の扱い</a>をご覧ください。</p>
+      <p class="form-wait" id="f-notready">このフォームは じゅんび中のため、まだ送ることができません。ごめんなさい。</p>
       <button class="btn" type="submit">たしかめる</button>
-      <p class="form-wait" id="f-wait" hidden>まだ送れません。お会いしたときに、直接お声がけください。</p>
-      <p class="btn-note">送り先・お返事までの日数<span class="kari">未確認</span></p>
+      <p class="btn-note">お返事は、3営業日以内にお送りします。</p>
     </form>
+
+    <!-- たしかめる画面 -->
+    <div class="confirm" id="f-confirm" hidden>
+      <p class="lead">この内容で送ります。よろしければ「送る」を押してください。</p>
+      <dl class="confirm-list" id="f-confirm-list"></dl>
+      <p class="form-wait" id="f-senderr" hidden>うまく送れませんでした。時間をおいて、もう一度お試しください。</p>
+      <button class="btn" type="button" id="f-send">送る</button>
+      <button class="btn-back" type="button" id="f-back">← なおす</button>
+    </div>
+
+    <!-- おわりの画面 -->
+    <div class="done" id="f-done" hidden>
+      <h3>送りました。ありがとうございます。</h3>
+      <p>3営業日以内に、メールでお返事します。</p>
+      <a class="btn" href="lp.html">トップにもどる</a>
+    </div>
   </div>
 </section>
 
-<footer class="ft">どすこい製作所 つくば・守谷・流山の ホームページ制作</footer>
+<footer class="ft"><p class="ft-name">どすこい製作所 つくば・守谷・流山の ホームページ制作</p><p class="ft-links"><a href="privacy.html">個人情報の扱い</a></p></footer>
+
+<script>
+/* ============================================================
+   ▼ Googleフォームの設定：ここだけ書きかえればつながります
+   1. action に、Googleフォームの送り先URLを入れる
+      （…/forms/d/e/XXXX/formResponse の形。viewform ではなく formResponse）
+   2. entries に、それぞれの質問の entry 番号を入れる（例 'entry.123456789'）
+      空のままの項目は送りません
+   3. 選ぶ質問（相談したいこと・お店の場所・相談のしかた）は、
+      Googleフォームの選択肢を、このページの文字とまったく同じにしてください
+   action が空のあいだは「じゅんび中」と出て、送りません
+   ============================================================ */
+const GFORM = {
+  action: '',
+  entries: {
+    need: '',      // 相談したいこと（チェックボックス）
+    name: '',      // お名前
+    shop: '',      // お店・会社の名前
+    industry: '',  // お店のしゅるい
+    area: '',      // お店の場所
+    email: '',     // メールアドレス
+    tel: '',       // 電話番号
+    how: '',       // 相談のしかた
+    message: ''    // くわしく
+  }
+};
+</script>
+<script>
+{
+  const $=id=>document.getElementById(id), form=$('f-form'), steps=$('f-steps').children;
+  const ready=!!GFORM.action;
+  $('f-notready').hidden=ready;
+  const LABEL={need:'相談したいこと',name:'お名前',shop:'お店・会社の名前',industry:'お店のしゅるい',area:'お店の場所',email:'メールアドレス',tel:'電話番号',how:'相談のしかた',message:'くわしく'};
+  const txt=el=>el.closest('label').textContent.trim();
+  function values(){
+    const v={};
+    for(const k in LABEL){
+      const els=[...form.querySelectorAll(`[name="${k}"]`)];
+      if(!els.length) continue;
+      if(els[0].type==='checkbox') v[k]=els.filter(e=>e.checked).map(txt);
+      else if(els[0].type==='radio'){const c=els.find(e=>e.checked); v[k]=c?txt(c):'';}
+      else v[k]=els[0].value.trim();
+    }
+    return v;
+  }
+  function step(n){[...steps].forEach((li,i)=>li.classList.toggle('on',i===n)); scrollTo({top:0,behavior:'smooth'});}
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    const v=values(), needOk=v.need.length>0;
+    $('f-need-err').hidden=needOk;
+    if(!needOk||!form.checkValidity()){ if(needOk) form.reportValidity(); else $('f-need-err').scrollIntoView({block:'center'}); return; }
+    if(!ready){ $('f-notready').scrollIntoView({block:'center'}); return; }
+    const dl=$('f-confirm-list'); dl.replaceChildren();
+    for(const k in LABEL){const val=Array.isArray(v[k])?v[k].join('、'):v[k]; const dt=document.createElement('dt'),dd=document.createElement('dd'); dt.textContent=LABEL[k]; dd.textContent=val||'（なし）'; dl.append(dt,dd);}
+    form.hidden=true; $('f-confirm').hidden=false; step(1);
+  });
+  $('f-back').addEventListener('click',()=>{$('f-confirm').hidden=true; form.hidden=false; step(0);});
+  $('f-send').addEventListener('click',async()=>{
+    const v=values(), fd=new FormData();
+    for(const k in GFORM.entries){const id=GFORM.entries[k]; if(!id) continue; [].concat(v[k]).forEach(x=>{if(x) fd.append(id,x);});}
+    const b=$('f-send'); b.disabled=true; $('f-senderr').hidden=true;
+    try{ await fetch(GFORM.action,{method:'POST',mode:'no-cors',body:fd}); $('f-confirm').hidden=true; $('f-done').hidden=false; step(2); }
+    catch(_){ $('f-senderr').hidden=false; b.disabled=false; }
+  });
+}
+</script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body></html>

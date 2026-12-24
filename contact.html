@@ -459,6 +459,7 @@ h1,h2,h3,p,li,summary,dd,.flow span{word-break:auto-phrase}
 .hero-sep{display:inline-block;width:1px;height:18px;background:var(--line,#d5dbd8);margin:0 14px;align-self:center}
 .hero h1{margin-bottom:24px}
 .rd2{grid-template-columns:repeat(2,1fr)}
+.f span em,legend em,.f span small,legend small{white-space:nowrap;display:inline-block}
 </style></head><body><header class="hd">
   <a class="logo" href="lp.html" style="text-decoration:none">お店の宣伝屋さん<small>つくば・守谷・流山の ホームページ制作</small></a>
   <a class="mini" href="lp.html">← もどる</a>
@@ -481,8 +482,8 @@ h1,h2,h3,p,li,summary,dd,.flow span{word-break:auto-phrase}
       </fieldset>
 
       <label class="f"><span>お名前<em>必須</em></span><input id="f-name" type="text" name="name" autocomplete="name" placeholder="例：山田 花子" required></label>
-      <label class="f"><span>お店・会社の名前（なければお名前）<small>任意</small></span><input id="f-shop" type="text" name="shop" placeholder="例：〇〇美容室"></label>
-      <label class="f"><span>業種<small>任意</small></span><input id="f-industry" type="text" name="industry" placeholder="例：美容室、カフェ、整体"></label>
+      <label class="f"><span>お店・会社の名前（なければお名前）<em>必須</em></span><input id="f-shop" type="text" name="shop" placeholder="例：〇〇美容室" required></label>
+      <label class="f"><span>業種<em>必須</em></span><input id="f-industry" type="text" name="industry" placeholder="例：美容室、カフェ、整体" required></label>
 
       <fieldset>
         <legend>お店の場所<em>必須</em></legend>
@@ -495,12 +496,12 @@ h1,h2,h3,p,li,summary,dd,.flow span{word-break:auto-phrase}
       </fieldset>
 
       <label class="f"><span>メールアドレス<em>必須</em></span><input id="f-email" type="email" name="email" autocomplete="email" placeholder="例：info@example.com" required></label>
-      <label class="f"><span>電話番号<small>任意</small></span><input id="f-tel" type="tel" name="tel" autocomplete="tel" placeholder="例：029-000-0000"></label>
+      <label class="f"><span>電話番号<em>必須</em></span><input id="f-tel" type="tel" name="tel" autocomplete="tel" placeholder="例：029-000-0000" required></label>
 
       <fieldset>
-        <legend>相談のしかた<small>任意</small></legend>
+        <legend>相談形式<em>必須</em></legend>
         <div class="rd3 rd2">
-          <label class="rd"><input id="f-how-meet" type="radio" name="how" value="meet"> 直接</label>
+          <label class="rd"><input id="f-how-meet" type="radio" name="how" value="meet" required> 直接</label>
           <label class="rd"><input id="f-how-online" type="radio" name="how" value="online"> オンライン</label>
         </div>
       </fieldset>
@@ -539,7 +540,7 @@ h1,h2,h3,p,li,summary,dd,.flow span{word-break:auto-phrase}
       （…/forms/d/e/XXXX/formResponse の形。viewform ではなく formResponse）
    2. entries に、それぞれの質問の entry 番号を入れる（例 'entry.123456789'）
       空のままの項目は送りません
-   3. 選ぶ質問（相談したいこと・お店の場所・相談のしかた）は、
+   3. 選ぶ質問（相談したいこと・お店の場所・相談形式）は、
       Googleフォームの選択肢を、このページの文字とまったく同じにしてください
    action が空のあいだは「じゅんび中」と出て、送りません
    ============================================================ */
@@ -553,7 +554,7 @@ const GFORM = {
     area: 'entry.2017375304',      // お店の場所
     email: 'entry.8569368',     // メールアドレス
     tel: 'entry.1168567405',       // 電話番号
-    how: 'entry.1261075068'        // 相談のしかた
+    how: 'entry.1261075068'        // 相談形式
   }
 };
 </script>
@@ -562,7 +563,7 @@ const GFORM = {
   const $=id=>document.getElementById(id), form=$('f-form'), steps=$('f-steps').children;
   const ready=!!GFORM.action;
   $('f-notready').hidden=ready;
-  const LABEL={need:'相談したいこと',name:'お名前',shop:'お店・会社の名前（なければお名前）',industry:'業種',area:'お店の場所',email:'メールアドレス',tel:'電話番号',how:'相談のしかた'};
+  const LABEL={need:'相談したいこと',name:'お名前',shop:'お店・会社の名前（なければお名前）',industry:'業種',area:'お店の場所',email:'メールアドレス',tel:'電話番号',how:'相談形式'};
   const txt=el=>el.closest('label').textContent.trim();
   function values(){
     const v={};

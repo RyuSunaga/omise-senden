@@ -460,6 +460,7 @@ h1,h2,h3,p,li,summary,dd,.flow span{word-break:auto-phrase}
 .hero h1{margin-bottom:24px}
 .rd2{grid-template-columns:repeat(2,1fr)}
 .f span em,legend em,.f span small,legend small{white-space:nowrap;display:inline-block}
+.contact .lead{margin-bottom:32px}
 </style></head><body><header class="hd">
   <a class="logo" href="lp.html" style="text-decoration:none">お店の宣伝屋さん<small>つくば・守谷・流山の ホームページ制作</small></a>
   <a class="mini" href="lp.html">← もどる</a>
@@ -468,8 +469,7 @@ h1,h2,h3,p,li,summary,dd,.flow span{word-break:auto-phrase}
 <section class="sec contact">
   <div class="wrap">
     <h2>無料相談のお申し込み</h2>
-    <p class="lead">選んで書くだけで、お申し込みできます。<br>まとまっていなくても、だいじょうぶです。</p>
-    <ol class="cstep" id="f-steps"><li class="on">書く</li><li>たしかめる</li><li>おわり</li></ol>
+    <p class="lead">必要事項記載の上お申し込みをお願いします。<br>頂いた情報は無料相談の目的以外には利用しませんのでご安心ください。</p>
 
     <form class="form" id="f-form" action="#" method="post" novalidate>
       <fieldset>
@@ -560,7 +560,7 @@ const GFORM = {
 </script>
 <script>
 {
-  const $=id=>document.getElementById(id), form=$('f-form'), steps=$('f-steps').children;
+  const $=id=>document.getElementById(id), form=$('f-form'), steps=document.querySelectorAll('#f-steps li');
   const ready=!!GFORM.action;
   $('f-notready').hidden=ready;
   const LABEL={need:'相談したいこと',name:'お名前',shop:'お店・会社の名前（なければお名前）',industry:'業種',area:'お店の場所',email:'メールアドレス',tel:'電話番号',how:'相談形式'};

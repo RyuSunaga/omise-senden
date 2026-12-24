@@ -461,9 +461,13 @@ h1,h2,h3,p,li,summary,dd,.flow span{word-break:auto-phrase}
 .rd2{grid-template-columns:repeat(2,1fr)}
 .f span em,legend em,.f span small,legend small{white-space:nowrap;display:inline-block}
 .contact .lead{margin-bottom:32px}
+
+/* ボタンは文字を中央に、記号なし（2026-12-24） */
+.btn,.form .btn,.confirm .btn,.float-cta .btn,.cta .btn{justify-content:center}
+.btn::after{content:none}
 </style></head><body><header class="hd">
   <a class="logo" href="lp.html" style="text-decoration:none">お店の宣伝屋さん<small>つくば・守谷・流山の ホームページ制作</small></a>
-  <a class="mini" href="lp.html">← もどる</a>
+  <a class="mini" href="lp.html">もどる</a>
 </header>
 
 <section class="sec contact">
@@ -499,7 +503,7 @@ h1,h2,h3,p,li,summary,dd,.flow span{word-break:auto-phrase}
       <label class="f"><span>電話番号<em>必須</em></span><input id="f-tel" type="tel" name="tel" autocomplete="tel" placeholder="例：029-000-0000" required></label>
 
       <fieldset>
-        <legend>相談形式<em>必須</em></legend>
+        <legend>相談方法<em>必須</em></legend>
         <div class="rd3 rd2">
           <label class="rd"><input id="f-how-meet" type="radio" name="how" value="meet" required> 直接</label>
           <label class="rd"><input id="f-how-online" type="radio" name="how" value="online"> オンライン</label>
@@ -518,7 +522,7 @@ h1,h2,h3,p,li,summary,dd,.flow span{word-break:auto-phrase}
       <dl class="confirm-list" id="f-confirm-list"></dl>
       <p class="form-wait" id="f-senderr" hidden>うまく送れませんでした。時間をおいて、もう一度お試しください。</p>
       <button class="btn" type="button" id="f-send">送る</button>
-      <button class="btn-back" type="button" id="f-back">← なおす</button>
+      <button class="btn-back" type="button" id="f-back">なおす</button>
     </div>
 
     <!-- おわりの画面 -->
@@ -539,7 +543,7 @@ h1,h2,h3,p,li,summary,dd,.flow span{word-break:auto-phrase}
       （…/forms/d/e/XXXX/formResponse の形。viewform ではなく formResponse）
    2. entries に、それぞれの質問の entry 番号を入れる（例 'entry.123456789'）
       空のままの項目は送りません
-   3. 選ぶ質問（相談したいこと・お店の場所・相談形式）は、
+   3. 選ぶ質問（相談したいこと・お店の場所・相談方法）は、
       Googleフォームの選択肢を、このページの文字とまったく同じにしてください
    action が空のあいだは「じゅんび中」と出て、送りません
    ============================================================ */
@@ -553,7 +557,7 @@ const GFORM = {
     area: 'entry.2017375304',      // お店の場所
     email: 'entry.8569368',     // メールアドレス
     tel: 'entry.1168567405',       // 電話番号
-    how: 'entry.1261075068'        // 相談形式
+    how: 'entry.1261075068'        // 相談方法
   }
 };
 </script>
@@ -562,7 +566,7 @@ const GFORM = {
   const $=id=>document.getElementById(id), form=$('f-form'), steps=document.querySelectorAll('#f-steps li');
   const ready=!!GFORM.action;
   $('f-notready').hidden=ready;
-  const LABEL={need:'相談したいこと',name:'お名前',shop:'お店・会社の名前（なければお名前）',industry:'業種',area:'お店の場所',email:'メールアドレス',tel:'電話番号',how:'相談形式'};
+  const LABEL={need:'相談したいこと',name:'お名前',shop:'お店・会社の名前（なければお名前）',industry:'業種',area:'お店の場所',email:'メールアドレス',tel:'電話番号',how:'相談方法'};
   const txt=el=>el.closest('label').textContent.trim();
   function values(){
     const v={};

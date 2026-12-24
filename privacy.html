@@ -461,10 +461,14 @@ h1,h2,h3,p,li,summary,dd,.flow span{word-break:auto-phrase}
 .rd2{grid-template-columns:repeat(2,1fr)}
 .f span em,legend em,.f span small,legend small{white-space:nowrap;display:inline-block}
 .contact .lead{margin-bottom:32px}
+
+/* ボタンは文字を中央に、記号なし（2026-12-24） */
+.btn,.form .btn,.confirm .btn,.float-cta .btn,.cta .btn{justify-content:center}
+.btn::after{content:none}
 </style></head><body>
 <header class="hd">
   <a class="logo" href="lp.html" style="text-decoration:none">お店の宣伝屋さん<small>つくば・守谷・流山の ホームページ制作</small></a>
-  <a class="mini" href="lp.html">← もどる</a>
+  <a class="mini" href="lp.html">もどる</a>
 </header>
 
 <section class="sec policy">
@@ -478,7 +482,7 @@ h1,h2,h3,p,li,summary,dd,.flow span{word-break:auto-phrase}
       <li>お名前</li>
       <li>お店・会社の名前、業種、お店の場所</li>
       <li>メールアドレス、電話番号</li>
-      <li>相談したいこと、相談形式</li>
+      <li>相談したいこと、相談方法</li>
     </ul>
 
     <h3>2. 使う目的</h3>

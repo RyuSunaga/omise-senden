@@ -461,6 +461,10 @@ h1,h2,h3,p,li,summary,dd,.flow span{word-break:auto-phrase}
 .rd2{grid-template-columns:repeat(2,1fr)}
 .f span em,legend em,.f span small,legend small{white-space:nowrap;display:inline-block}
 .contact .lead{margin-bottom:32px}
+
+/* ボタンは文字を中央に、記号なし（2026-12-24） */
+.btn,.form .btn,.confirm .btn,.float-cta .btn,.cta .btn{justify-content:center}
+.btn::after{content:none}
 </style></head><body>
 <header class="hd">
   <div class="logo">お店の宣伝屋さん<small>つくば・守谷・流山の ホームページ制作</small></div>

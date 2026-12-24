@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>お店の宣伝屋さん｜つくば・守谷・流山のホームページ制作</title>
-<meta name="description" content="つくば・守谷・流山でお店を営む方へ。ホームページ制作から集客の改善、毎月の保守まで。月々10,000円・初期費用0円・いつでも止められます。">
+<meta name="description" content="初期費用0円・月々10,000円で、お店のホームページ制作からお客様集めまで。つくば・守谷・流山でお店を営む方へ。いつでも止められます。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="お店の宣伝屋さん">
 <meta property="og:title" content="お店の宣伝屋さん｜つくば・守谷・流山のホームページ制作">
-<meta property="og:description" content="つくば・守谷・流山でお店を営む方へ。ホームページ制作から集客の改善、毎月の保守まで。月々10,000円・初期費用0円・いつでも止められます。">
+<meta property="og:description" content="初期費用0円・月々10,000円で、お店のホームページ制作からお客様集めまで。つくば・守谷・流山でお店を営む方へ。いつでも止められます。">
 <meta property="og:url" content="https://ryusunaga.github.io/dosukoi/">
 <meta property="og:image" content="https://ryusunaga.github.io/dosukoi/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -450,6 +450,11 @@ body:has(.float-cta){padding-bottom:96px}
 .ft:not(:has(svg)){padding-top:28px}
 /* 日本語を文節で折り返す（対応ブラウザのみ。ほかは今まで通り） */
 h1,h2,h3,p,li,summary,dd,.flow span{word-break:auto-phrase}
+/* FV：メリットを先に（2026-12-24） */
+.hero-note{margin:0 0 20px;font-size:13px;color:var(--sub);display:flex;align-items:center;gap:6px}
+.hero-note::before{content:"";width:14px;height:1px;background:var(--sub)}
+.about-lead{font-weight:700;font-size:17px;color:var(--mark);margin-bottom:12px}
+.hero-sub-price{color:var(--ink,#1b2421);font-weight:700}
 </style></head><body>
 <header class="hd">
   <div class="logo">お店の宣伝屋さん<small>つくば・守谷・流山の ホームページ制作</small></div>
@@ -460,14 +465,14 @@ h1,h2,h3,p,li,summary,dd,.flow span{word-break:auto-phrase}
 <section class="hero">
   <div class="wrap">
     <span class="place">つくば市・守谷市・流山市でお店を営む方へ</span>
-    <h1>近くにいる、<br><span class="nw">あなたのお店の</span><span class="nw"><span class="big">宣伝屋さん</span>。</span></h1>
-    <p class="hero-sub">ホームページの制作から、<br>お客様に来ていただくところまで、<br>責任をもってサポートします。</p>
+    <h1><span class="nw">初期費用<span class="big">0円</span>で、</span><br><span class="nw">お店のホームページを。</span></h1>
+    <p class="hero-sub"><b class="hero-sub-price">月々10,000円</b>で、<br>お客様集めまでお手伝いします。</p>
     <ul class="hero-do">
       <li><b>ホームページ制作</b></li>
       <li><b>サイトや集客の改善</b></li>
       <li><b>毎月の保守と成果の確認</b></li>
     </ul>
-    <p class="hero-price">月々<b>10,000</b>円<span>初期費用0円・いつでも止められます</span></p>
+    <p class="hero-note">いつでも止められます</p>
     <a class="btn" id="hero-btn" href="contact.html">無料で相談する</a>
     <div class="shot"><div class="ph" role="img" aria-label="制作例のスマホ画面（準備中）"></div></div>
   </div>
@@ -571,6 +576,7 @@ h1,h2,h3,p,li,summary,dd,.flow span{word-break:auto-phrase}
 <section class="sec sec--white">
   <div class="wrap">
     <h2>お店の宣伝屋さんについて</h2>
+    <p class="about-lead">近くにいる、あなたのお店の宣伝屋さん。</p>
     <p>好きな地域で頑張っているお店を応援したい。つくば・守谷・流山には、好きなお店がたくさんあります。そんなお店が、これからもずっとつづいていくように。お店の宣伝屋さんは、ホームページとお客様集めで、お店を応援します。<span class="kari">文章は仮</span></p>
     <h3 class="sub-h">制作者</h3>
     <div class="me-box me-box--nophoto">

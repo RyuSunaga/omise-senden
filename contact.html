@@ -605,9 +605,11 @@ const GFORM = {
     const dl=$('f-confirm-list'); dl.replaceChildren();
     for(const k in LABEL){const val=Array.isArray(v[k])?v[k].join('、'):v[k]; const dt=document.createElement('dt'),dd=document.createElement('dd'); dt.textContent=LABEL[k]; dd.textContent=val||'（なし）'; dl.append(dt,dd);}
     form.hidden=true; $('f-confirm').hidden=false; step(1);
+    if(window.gtag) gtag('event','form_confirm');
   });
-  $('f-back').addEventListener('click',()=>{$('f-confirm').hidden=true; form.hidden=false; step(0);});
+  $('f-back').addEventListener('click',()=>{if(window.gtag) gtag('event','form_back'); $('f-confirm').hidden=true; form.hidden=false; step(0);});
   $('f-send').addEventListener('click',async()=>{
+    if(window.gtag) gtag('event','form_send');
     const v=values(), fd=new FormData();
     for(const k in GFORM.entries){const id=GFORM.entries[k]; if(!id) continue; [].concat(v[k]).forEach(x=>{if(x) fd.append(id,x);});}
     const b=$('f-send'); b.disabled=true; $('f-senderr').hidden=true;

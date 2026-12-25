@@ -491,7 +491,7 @@ h1,h2,h3,p,li,summary,dd,.flow span{word-break:auto-phrase}
     <span class="place">つくば市・守谷市・流山市でお店を営む方へ</span>
     <h1><span class="nw">ホームページ制作から</span><br><span class="nw">お客様集めまで</span><span class="nw">お任せください。</span></h1>
     <p class="hero-price">月々<b>10,000</b>円<i class="hero-sep"></i>初期費用<b>0</b>円</p>
-    <a class="btn" id="hero-btn" href="contact.html">無料で相談する</a>
+    <a class="btn" id="hero-btn" href="contact.html" data-cta="hero">無料で相談する</a>
   </div>
   <!-- 筑波山（ふたつの山頂）と江戸川の線：自作の図形 -->
   <svg class="land" viewBox="0 0 390 120" preserveAspectRatio="none" aria-hidden="true">
@@ -597,7 +597,7 @@ h1,h2,h3,p,li,summary,dd,.flow span{word-break:auto-phrase}
   <div class="wrap">
     <h2>お店の魅力を、<br>いっしょに伝えましょう。</h2>
     <p>お気軽にご相談ください。<br>3営業日以内にご連絡します。</p>
-    <a class="btn" href="contact.html">無料で相談する</a>
+    <a class="btn" href="contact.html" data-cta="bottom">無料で相談する</a>
   </div>
 </section>
 <footer class="ft">
@@ -607,7 +607,7 @@ h1,h2,h3,p,li,summary,dd,.flow span{word-break:auto-phrase}
 </footer>
 
 <!-- 画面の下に出るボタン（最初の画面のボタンが見えなくなったら出す） -->
-<div class="float-cta" id="float-cta"><a class="btn" href="contact.html">まずは無料で相談する</a></div>
+<div class="float-cta" id="float-cta"><a class="btn" href="contact.html" data-cta="float">まずは無料で相談する</a></div>
 <script>
 {
   const b=document.getElementById('hero-btn'),f=document.getElementById('float-cta');
@@ -616,6 +616,7 @@ h1,h2,h3,p,li,summary,dd,.flow span{word-break:auto-phrase}
     const io=new IntersectionObserver(([e])=>f.classList.toggle('is-hidden',e.isIntersecting||e.boundingClientRect.top>0));
     io.observe(b);
   }
+  document.addEventListener('click',e=>{const a=e.target.closest('[data-cta]'); if(a&&window.gtag) gtag('event','cta_click',{cta_position:a.dataset.cta});});
 }
 </script>
 </body></html>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>お店の宣伝屋さん｜つくば・守谷・流山のホームページ制作</title>
 <meta name="description" content="ホームページ制作からお客様集めまでお任せください。月々10,000円・初期費用0円。つくば・守谷・流山でお店を営む方へ。">
 <meta property="og:type" content="website">
@@ -7,6 +7,7 @@
 <meta property="og:title" content="お店の宣伝屋さん｜つくば・守谷・流山のホームページ制作">
 <meta property="og:description" content="ホームページ制作からお客様集めまでお任せください。月々10,000円・初期費用0円。つくば・守谷・流山でお店を営む方へ。">
 <meta property="og:url" content="https://ryusunaga.github.io/omise-senden/">
+<link rel="canonical" href="https://ryusunaga.github.io/omise-senden/">
 <meta property="og:image" content="https://ryusunaga.github.io/omise-senden/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:locale" content="ja_JP">
@@ -15,7 +16,7 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#1f7a5c">
-<meta name="claude:search" content="つくば市・守谷市・流山市でお店を営む方向けの、ホームページ制作と集客の改善のサービス「お店の宣伝屋さん」の紹介ページ。白地に細い線と深い緑のミニマルなデザインで、できること（3つのステップ）、月々1万円の料金、よいところ、進め方、制作実績（準備中）、よくある質問、お店の宣伝屋さんについて、相談ボタンを縦に並べる。">
+<meta name="claude:search" content="つくば市・守谷市・流山市でお店を営む方向けの、ホームページ制作と集客の改善のサービス「お店の宣伝屋さん」の紹介ページ。白地に細い線と深い緑のミニマルなデザインで、できること（3つのステップ）、月々1万円の料金、よいところ、進め方、よくある質問、お店の宣伝屋さんについて、相談ボタンを縦に並べる。">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* ===== v2：自分のサービス用。黒羽さんテーマとは別デザイン ===== */
@@ -465,6 +466,9 @@ h1,h2,h3,p,li,summary,dd,.flow span{word-break:auto-phrase}
 /* ボタンは文字を中央に、記号なし（2026-12-24） */
 .btn,.form .btn,.confirm .btn,.float-cta .btn,.cta .btn{justify-content:center}
 .btn::after{content:none}
+
+/* 写真なし版（2026-12-25）：最初の画面は1列 */
+@media (min-width:960px){.hero .wrap{grid-template-columns:1fr;padding-bottom:24px}}
 </style></head><body>
 <header class="hd">
   <div class="logo">お店の宣伝屋さん<small>つくば・守谷・流山の ホームページ制作</small></div>
@@ -478,7 +482,6 @@ h1,h2,h3,p,li,summary,dd,.flow span{word-break:auto-phrase}
     <h1><span class="nw">ホームページ制作から</span><br><span class="nw">お客様集めまで</span><span class="nw">お任せください。</span></h1>
     <p class="hero-price">月々<b>10,000</b>円<i class="hero-sep"></i>初期費用<b>0</b>円</p>
     <a class="btn" id="hero-btn" href="contact.html">無料で相談する</a>
-    <div class="shot"><div class="ph" role="img" aria-label="制作例のスマホ画面（準備中）"></div></div>
   </div>
   <!-- 筑波山（ふたつの山頂）と江戸川の線：自作の図形 -->
   <svg class="land" viewBox="0 0 390 120" preserveAspectRatio="none" aria-hidden="true">
@@ -551,19 +554,6 @@ h1,h2,h3,p,li,summary,dd,.flow span{word-break:auto-phrase}
   </div>
 </section>
 
-<!-- 事例 -->
-<section class="sec sec--white">
-  <div class="wrap">
-    <h2>制作実績</h2>
-    <div class="works">
-      <div class="work"><div class="ph" role="img" aria-label="制作実績1（準備中）"></div></div>
-      <div class="work"><div class="ph" role="img" aria-label="制作実績2（準備中）"></div></div>
-      <div class="work"><div class="ph" role="img" aria-label="制作実績3（準備中）"></div></div>
-    </div>
-    <p class="btn-note">ただいま準備中です</p>
-  </div>
-</section>
-
 <!-- よくある質問 -->
 <section class="sec">
   <div class="wrap faq">
@@ -584,11 +574,6 @@ h1,h2,h3,p,li,summary,dd,.flow span{word-break:auto-phrase}
       <div><small>お店の宣伝屋さん</small><h3>須永 龍</h3><small>すなが りゅう</small></div>
     </div>
     <p>Webサービスの企画を仕事にしています。</p>
-    <div class="towns">
-      <div class="town"><div class="ph" role="img" aria-label="つくば市の写真（準備中）"></div><p>つくば市</p></div>
-      <div class="town"><div class="ph" role="img" aria-label="守谷市の写真（準備中）"></div><p>守谷市</p></div>
-      <div class="town"><div class="ph" role="img" aria-label="流山市の写真（準備中）"></div><p>流山市</p></div>
-    </div>
   </div>
 </section>
 

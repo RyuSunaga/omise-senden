@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>個人情報の扱い｜お店の宣伝屋さん</title>
 <meta name="description" content="お店の宣伝屋さんの個人情報の扱いについて。相談フォームの情報は、ご相談へのお返事のためだけに使います。">
 <meta property="og:type" content="website">
@@ -7,6 +7,7 @@
 <meta property="og:title" content="個人情報の扱い｜お店の宣伝屋さん">
 <meta property="og:description" content="お店の宣伝屋さんの個人情報の扱いについて。相談フォームの情報は、ご相談へのお返事のためだけに使います。">
 <meta property="og:url" content="https://ryusunaga.github.io/omise-senden/privacy.html">
+<link rel="canonical" href="https://ryusunaga.github.io/omise-senden/privacy.html">
 <meta property="og:image" content="https://ryusunaga.github.io/omise-senden/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:locale" content="ja_JP">
@@ -465,6 +466,9 @@ h1,h2,h3,p,li,summary,dd,.flow span{word-break:auto-phrase}
 /* ボタンは文字を中央に、記号なし（2026-12-24） */
 .btn,.form .btn,.confirm .btn,.float-cta .btn,.cta .btn{justify-content:center}
 .btn::after{content:none}
+
+/* 写真なし版（2026-12-25）：最初の画面は1列 */
+@media (min-width:960px){.hero .wrap{grid-template-columns:1fr;padding-bottom:24px}}
 </style></head><body>
 <header class="hd">
   <a class="logo" href="lp.html" style="text-decoration:none">お店の宣伝屋さん<small>つくば・守谷・流山の ホームページ制作</small></a>

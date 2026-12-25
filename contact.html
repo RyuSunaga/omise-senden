@@ -602,7 +602,7 @@ const GFORM = {
     const v=values(), fd=new FormData();
     for(const k in GFORM.entries){const id=GFORM.entries[k]; if(!id) continue; [].concat(v[k]).forEach(x=>{if(x) fd.append(id,x);});}
     const b=$('f-send'); b.disabled=true; $('f-senderr').hidden=true;
-    try{ await fetch(GFORM.action,{method:'POST',mode:'no-cors',body:fd}); $('f-confirm').hidden=true; $('f-done').hidden=false; step(2); }
+    try{ await fetch(GFORM.action,{method:'POST',mode:'no-cors',body:fd}); location.href='thanks.html'; }
     catch(_){ $('f-senderr').hidden=false; b.disabled=false; }
   });
 }
